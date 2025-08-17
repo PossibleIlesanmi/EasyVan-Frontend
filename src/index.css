@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --color-primaryGreen: #2E7D32; /* Vibrant Green */
+  --color-accentBeige: #F5F5DC;  /* Warm Beige */
+  --color-neutralGray: #E0E0E0;  /* Soft Gray */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+/* Auth Pages (Login & Register) */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--color-accentBeige);
+}
+
+.auth-card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  max-width: 400px;
+  width: 100%;
+}
+
+.auth-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: var(--color-primaryGreen);
+  text-align: center;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 1rem;
+  border: 1px solid var(--color-neutralGray);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.auth-form input:focus {
+  border-color: var(--color-primaryGreen);
+  outline: none;
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--color-primaryGreen);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.auth-btn:hover {
+  background: #256428;
+}
+
+.auth-footer {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.auth-link {
+  color: var(--color-primaryGreen);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
