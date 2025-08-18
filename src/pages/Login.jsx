@@ -15,18 +15,13 @@ function Login() {
       <Header />
       <main className="container">
         <h1 className="section-heading">Login</h1>
-        {/* this is where the error is remove the clasname */}
-        {/* or check the syle that is where the isssue is */}
         <form className="search-form" onSubmit={handleSubmit}>
-          <label htmlFor="email" className='label-email'>Email</label>
           <input
             type="email"
             placeholder="Email"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
           />
-          <br/>
-          <label htmlFor="password">password</label>
           <input
             type="password"
             placeholder="Password"
