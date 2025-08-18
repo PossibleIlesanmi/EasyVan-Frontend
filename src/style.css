@@ -16,8 +16,9 @@ body {
 .container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 1rem; /* Reduced padding for mobile to fit content */
+  padding: 0 1rem; /* Base padding */
   width: 100%;
+  box-sizing: border-box;
 }
 
 /* Page Layout */
@@ -29,7 +30,7 @@ body {
 
 main {
   flex: 1;
-  padding: 2rem 0; /* Reduced padding for mobile */
+  padding: 2rem 0;
   position: relative;
   z-index: 1;
 }
@@ -38,43 +39,47 @@ main {
 header {
   background-color: #2E7D32; /* primaryGreen */
   color: white;
-  padding: 1rem 0; /* Reduced padding */
+  padding: 1rem 0;
   position: sticky;
   top: 0;
   z-index: 1000;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  width: 100%; /* Ensure full width */
 }
 
 header .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: nowrap;
+  width: 100%; /* Full width of container */
+  padding: 0; /* Remove padding to let container handle it */
 }
 
 header .logo {
-  font-size: 1.75rem; /* Slightly smaller base size */
+  font-size: 1.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  white-space: nowrap; /* Prevent text wrapping */
+  white-space: nowrap;
 }
 
 header nav {
   display: flex;
-  gap: 1.5rem; /* Reduced gap */
+  gap: 1rem;
   align-items: center;
+  flex-wrap: wrap; /* Allow wrapping if needed */
 }
 
 header nav a {
   color: white;
   text-decoration: none;
-  font-size: 1rem; /* Base size for mobile */
+  font-size: 1rem;
   font-weight: 500;
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  white-space: nowrap; /* Prevent text wrapping */
+  white-space: nowrap;
+  padding: 0 0.5rem; /* Add padding for touch targets */
   transition: color 0.3s ease;
 }
 
@@ -88,7 +93,7 @@ header nav a:hover {
   font-weight: 700;
   color: #2E7D32; /* primaryGreen */
   text-align: center;
-  margin-bottom: 2rem; /* Reduced margin */
+  margin-bottom: 2rem;
   line-height: 1.2;
 }
 
@@ -97,23 +102,23 @@ header nav a:hover {
   font-weight: 600;
   color: #2E7D32;
   text-align: center;
-  margin-bottom: 1.5rem; /* Reduced margin */
+  margin-bottom: 1.5rem;
 }
 
 /* Search Bar and Forms */
 .search-form {
   display: flex;
-  flex-direction: row; /* Always horizontal */
-  gap: 0.8rem; /* Reduced gap for mobile */
+  flex-direction: row;
+  gap: 0.8rem;
   background-color: white;
-  padding: 1rem; /* Reduced padding */
+  padding: 1rem;
   border-radius: 0.8rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Lighter shadow */
-  margin: 2rem 0; /* Reduced margin */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  margin: 2rem 0;
   position: relative;
   z-index: 1;
-  width: 100%; /* Ensure full width */
-  flex-wrap: wrap; /* Allow wrapping if needed */
+  width: 100%;
+  flex-wrap: wrap;
 }
 
 .search-form input,
@@ -122,11 +127,11 @@ header nav a:hover {
   padding: 0.75rem;
   border: 1px solid #E0E0E0; /* neutralGray */
   border-radius: 0.5rem;
-  font-size: 0.9rem; /* Base size for mobile */
+  font-size: 0.9rem;
   font-family: 'Inter', sans-serif;
   transition: border-color 0.3s ease;
-  flex: 1 1 auto; /* Flexible but minimum width */
-  min-width: 120px; /* Minimum width to prevent shrinking */
+  flex: 1 1 auto;
+  min-width: 120px;
 }
 
 .search-form input:focus,
@@ -146,7 +151,7 @@ header nav a:hover {
   gap: 0.3rem;
   font-weight: 500;
   transition: background-color 0.3s ease;
-  flex: 0 0 auto; /* Fixed width for button */
+  flex: 0 0 auto;
   padding: 0.75rem 1rem;
 }
 
@@ -157,46 +162,46 @@ header nav a:hover {
 /* Property Grid */
 .property-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* Default to 3 columns */
-  gap: 1.5rem; /* Reduced gap */
-  margin: 2rem 0; /* Reduced margin */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 2rem 0;
   width: 100%;
 }
 
 /* Property Card */
 .property-card {
   background-color: white;
-  border-radius: 0.8rem; /* Slightly smaller radius */
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Lighter shadow */
+  border-radius: 0.8rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .property-card:hover {
-  transform: translateY(-5px); /* Reduced lift */
+  transform: translateY(-5px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .property-card img {
   width: 100%;
-  height: 180px; /* Base size for mobile */
+  height: 180px;
   object-fit: cover;
 }
 
 .property-card .content {
-  padding: 1rem; /* Reduced padding */
+  padding: 1rem;
 }
 
 .property-card h3 {
   color: #2E7D32;
-  font-size: 1.5rem; /* Base size for mobile */
+  font-size: 1.5rem;
   font-weight: 600;
-  margin-bottom: 0.5rem; /* Reduced margin */
+  margin-bottom: 0.5rem;
 }
 
 .property-card p {
   color: #666;
-  font-size: 1rem; /* Base size for mobile */
+  font-size: 1rem;
   margin-bottom: 0.5rem;
 }
 
@@ -204,9 +209,9 @@ header nav a:hover {
 footer {
   background-color: #2E7D32;
   color: white;
-  padding: 1.5rem 0; /* Reduced padding */
+  padding: 1.5rem 0;
   text-align: center;
-  border-top: 2px solid #F5F5DC; /* Thinner border */
+  border-top: 2px solid #F5F5DC;
   z-index: 1;
   width: 100%;
 }
@@ -214,11 +219,11 @@ footer {
 footer .container {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem; /* Reduced gap */
+  gap: 0.5rem;
 }
 
 footer p {
-  font-size: 1rem; /* Base size for mobile */
+  font-size: 1rem;
   margin: 0;
 }
 
@@ -239,22 +244,25 @@ footer p {
 
 @media (max-width: 768px) {
   header .container {
-    flex-wrap: nowrap;
+    flex-wrap: wrap; /* Allow wrapping for mobile */
     justify-content: space-between;
+    padding: 0 0.5rem; /* Reduced padding */
   }
 
   header nav {
     display: flex;
-    gap: 1rem; /* Further reduced gap */
+    gap: 0.8rem; /* Further reduced gap */
     align-items: center;
+    flex-wrap: wrap; /* Ensure all items fit */
   }
 
   header nav a {
-    font-size: 0.9rem; /* Slightly smaller */
+    font-size: 0.85rem; /* Smaller for mobile */
+    padding: 0 0.3rem;
   }
 
   header .logo {
-    font-size: 1.5rem; /* Adjusted for mobile */
+    font-size: 1.4rem; /* Adjusted for mobile */
   }
 
   .search-form {
@@ -265,18 +273,18 @@ footer p {
   .search-form input,
   .search-form select,
   .search-form button {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     padding: 0.6rem;
-    min-width: 100px; /* Adjusted minimum width */
+    min-width: 100px;
   }
 
   .property-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 columns for better fit */
+    grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
   }
 
   .section-heading {
-    font-size: 2.2rem; /* Closer to desktop */
+    font-size: 2.2rem;
   }
 
   .subheading {
@@ -284,7 +292,7 @@ footer p {
   }
 
   .property-card img {
-    height: 160px; /* Adjusted for mobile */
+    height: 160px;
   }
 
   .property-card h3 {
@@ -298,36 +306,40 @@ footer p {
 
 @media (max-width: 350px) {
   header .container {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    padding: 0 0.3rem; /* Further reduced padding */
   }
 
   header .logo {
-    font-size: 1.2rem; /* Smaller for very small screens */
+    font-size: 1.2rem;
+  }
+
+  header nav {
+    gap: 0.5rem;
   }
 
   header nav a {
-    font-size: 0.8rem; /* Smaller for very small screens */
-    gap: 0.2rem;
+    font-size: 0.75rem; /* Smaller for very small screens */
+    padding: 0 0.2rem;
   }
 
   .search-form {
     gap: 0.4rem;
     padding: 0.6rem;
-    flex-wrap: wrap; /* Allow wrapping */
   }
 
   .search-form input,
   .search-form select {
-    flex: 1 1 100%; /* Full width on wrap */
+    flex: 1 1 100%;
   }
 
   .search-form button {
-    flex: 0 0 100%; /* Full width button */
-    margin-top: 0.5rem;
+    flex: 0 0 100%;
+    margin-top: 0.3rem;
   }
 
   .property-grid {
-    grid-template-columns: 1fr; /* 1 column for very small screens */
+    grid-template-columns: 1fr;
     gap: 0.8rem;
   }
 
@@ -340,7 +352,7 @@ footer p {
   }
 
   .property-card img {
-    height: 140px; /* Adjusted for very small screens */
+    height: 140px;
   }
 
   .property-card h3 {
